@@ -1,0 +1,137 @@
+<%- include('partials/header', { title: 'Editar Producto — ElectroInventario' }) %>
+
+<!-- NAVBAR -->
+<nav class="app-nav">
+  <div class="container-xl">
+    <div class="d-flex align-items-center justify-content-between gap-3">
+      <a href="/" class="nav-brand">
+        <span class="nav-brand-icon"><i class="bi bi-cpu-fill"></i></span>
+        <span>ElectroInventario</span>
+      </a>
+      <div class="d-flex align-items-center gap-2">
+        <span class="nav-user-pill d-none d-sm-flex">
+          <i class="bi bi-person-circle"></i> <%= user.username %>
+        </span>
+        <a href="/logout" class="btn-nav-logout">
+          <i class="bi bi-box-arrow-right"></i>
+          <span class="d-none d-sm-inline">Salir</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="container-xl py-4 px-3 px-md-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-10 col-lg-8 col-xl-7">
+
+      <!-- Breadcrumb -->
+      <nav class="app-breadcrumb anim-1">
+        <a href="/"><i class="bi bi-house-fill"></i> Dashboard</a>
+        <span class="sep">/</span>
+        <span>Editar producto</span>
+      </nav>
+
+      <div class="form-card anim-2">
+
+        <!-- Card header -->
+        <div class="form-card-header">
+          <div class="form-card-icon"
+               style="background:linear-gradient(135deg,#f59e0b,#d97706); color:#fff;">
+            <i class="bi bi-pencil-square"></i>
+          </div>
+          <div>
+            <p class="form-card-title">Editar Producto</p>
+            <p class="form-card-subtitle" style="max-width:360px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+              Modificando: <strong><%= producto.nombre %></strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- Alert -->
+        <% if (typeof error !== 'undefined' && error) { %>
+          <div class="alert-error-custom mb-4">
+            <i class="bi bi-exclamation-circle-fill"></i> <%= error %>
+          </div>
+        <% } %>
+
+        <!-- Form -->
+        <form action="/edit/<%= producto.id %>" method="POST" enctype="multipart/form-data">
+
+          <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre del producto *</label>
+            <input type="text" class="form-control" id="nombre" name="nombre"
+                   value="<%= producto.nombre %>" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="descripcion" class="form-label">Descripción</label>
+            <textarea class="form-control" id="descripcion" name="descripcion" rows="3"
+                      style="resize:vertical;"><%= producto.descripcion || '' %></textarea>
+          </div>
+
+          <!-- Imagen -->
+          <div class="mb-3">
+            <label class="form-label"><i class="bi bi-image me-1"></i>Imagen del producto</label>
+
+            <% if (producto.imagen) { %>
+              <div class="d-flex align-items-center gap-3 mb-2 p-2"
+                   style="background:var(--bg-elevated); border:1px solid var(--border); border-radius:var(--radius-md);">
+                <img src="/uploads/<%= producto.imagen %>" alt="Imagen actual"
+                     style="width:64px; height:64px; object-fit:cover; border-radius:var(--radius-sm); border:1px solid var(--border); flex-shrink:0;">
+                <div style="min-width:0;">
+                  <div style="font-size:0.82rem; font-weight:600; color:var(--text-primary);">Imagen actual</div>
+                  <div style="font-size:0.75rem; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                    <%= producto.imagen %>
+                  </div>
+                  <div class="mt-1 d-flex align-items-center gap-1">
+                    <input type="checkbox" class="form-check-input" id="eliminarImagen"
+                           name="eliminarImagen" value="1" style="margin-top:0;">
+                    <label for="eliminarImagen"
+                           style="font-size:0.78rem; color:var(--danger); cursor:pointer; margin:0;">
+                      Eliminar imagen
+                    </label>
+                  </div>
+                </div>
+              </div>
+            <% } %>
+
+            <input type="file" class="form-control" id="imagen" name="imagen"
+                   accept="image/jpeg,image/png,image/webp,image/gif">
+            <div class="form-text">
+              <%= producto.imagen ? 'Sube una nueva para reemplazar la actual.' : 'Opcional — JPG, PNG, WEBP o GIF.' %>
+              Máximo 5 MB.
+            </div>
+          </div>
+
+          <div class="row g-3 mb-4">
+            <div class="col-6">
+              <label for="precio" class="form-label">Precio (USD) *</label>
+              <input type="number" class="form-control" id="precio" name="precio"
+                     value="<%= Number(producto.precio).toFixed(2) %>" step="0.01" min="0" required>
+            </div>
+            <div class="col-6">
+              <label for="stock" class="form-label">Stock (unidades) *</label>
+              <input type="number" class="form-control" id="stock" name="stock"
+                     value="<%= producto.stock %>" step="1" min="0" required>
+            </div>
+          </div>
+
+          <div class="d-flex gap-2 flex-wrap">
+            <button type="submit" class="btn-primary-custom"
+                    style="background:linear-gradient(135deg,#f59e0b,#d97706);">
+              <i class="bi bi-save2-fill"></i> Guardar Cambios
+            </button>
+            <a href="/" class="btn-secondary-custom">
+              <i class="bi bi-arrow-left"></i> Regresar
+            </a>
+          </div>
+
+        </form>
+      </div><!-- /form-card -->
+
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

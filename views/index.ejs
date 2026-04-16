@@ -1,0 +1,190 @@
+<%- include('partials/header', { title: 'Dashboard — Inventario Electrónica' }) %>
+
+<!-- ====== NAVBAR ====== -->
+<nav class="app-nav">
+  <div class="container-xl">
+    <div class="d-flex align-items-center justify-content-between gap-3">
+
+      <!-- Brand -->
+      <a href="/" class="nav-brand">
+        <span class="nav-brand-icon"><i class="bi bi-cpu-fill"></i></span>
+        <span>ElectroInventario</span>
+      </a>
+
+      <!-- Right side -->
+      <div class="d-flex align-items-center gap-2">
+        <span class="nav-user-pill d-none d-sm-flex">
+          <i class="bi bi-person-circle"></i>
+          <%= user.username %>
+        </span>
+        <a href="/logout" class="btn-nav-logout">
+          <i class="bi bi-box-arrow-right"></i>
+          <span class="d-none d-sm-inline">Salir</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+<!-- ====== MAIN CONTENT ====== -->
+<div class="container-xl py-4 px-3 px-md-4">
+
+  <!-- Flash alert -->
+  <% if (typeof success !== 'undefined' && success) { %>
+    <div class="alert-success-custom mb-3 anim-1">
+      <i class="bi bi-check-circle-fill"></i> <%= success %>
+    </div>
+  <% } %>
+
+  <!-- Page header -->
+  <div class="page-header anim-1">
+    <div>
+      <h1 class="page-title">
+        <i class="bi bi-grid-fill me-2" style="color:var(--brand);font-size:1.3rem;"></i>Panel de Inventario
+      </h1>
+      <p class="page-subtitle">Gestión de productos — tienda de electrónica</p>
+    </div>
+    <a href="/create" class="btn-primary-custom">
+      <i class="bi bi-plus-lg"></i> Nuevo Producto
+    </a>
+  </div>
+
+  <!-- Stats Grid (CSS Grid, NOT Bootstrap cols) -->
+  <%
+    const totalProductos = productos.length;
+    const totalStock     = productos.reduce((s, p) => s + p.stock, 0);
+    const valorTotal     = productos.reduce((s, p) => s + (p.precio * p.stock), 0);
+    const sinStock       = productos.filter(p => p.stock === 0).length;
+  %>
+  <div class="stats-grid anim-2">
+
+    <div class="stat-card">
+      <div class="stat-icon-wrap" style="background:rgba(99,102,241,0.12); color:var(--brand);">
+        <i class="bi bi-box-seam-fill"></i>
+      </div>
+      <div class="stat-body">
+        <div class="stat-value"><%= totalProductos %></div>
+        <div class="stat-label">Productos</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon-wrap" style="background:rgba(34,197,94,0.12); color:var(--success);">
+        <i class="bi bi-layers-fill"></i>
+      </div>
+      <div class="stat-body">
+        <div class="stat-value"><%= totalStock.toLocaleString() %></div>
+        <div class="stat-label">En stock</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon-wrap" style="background:rgba(59,130,246,0.12); color:var(--info);">
+        <i class="bi bi-currency-dollar"></i>
+      </div>
+      <div class="stat-body">
+        <div class="stat-value" style="font-size:1.1rem;">$<%= valorTotal.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}) %></div>
+        <div class="stat-label">Valor total</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon-wrap" style="background:rgba(239,68,68,0.12); color:var(--danger);">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+      </div>
+      <div class="stat-body">
+        <div class="stat-value" style="color:<%= sinStock > 0 ? 'var(--danger)' : 'var(--text-primary)' %>"><%= sinStock %></div>
+        <div class="stat-label">Sin stock</div>
+      </div>
+    </div>
+
+  </div><!-- /stats-grid -->
+
+  <!-- Products Table -->
+  <div class="surface anim-3" style="overflow:hidden;">
+    <div class="d-flex align-items-center justify-content-between p-3 pb-0">
+      <span style="font-size:0.8rem; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em;">
+        <i class="bi bi-list-ul me-1"></i> <%= totalProductos %> producto<%= totalProductos !== 1 ? 's' : '' %>
+      </span>
+    </div>
+    <div class="table-responsive mt-2">
+      <table class="inv-table">
+        <thead>
+          <tr>
+            <th style="width:40px;">#</th>
+            <th style="width:60px;" class="hide-xs">IMG</th>
+            <th>Producto</th>
+            <th class="hide-sm">Descripción</th>
+            <th style="width:100px;">Precio</th>
+            <th style="width:110px;">Stock</th>
+            <th style="width:90px; text-align:right;">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (productos.length === 0) { %>
+            <tr>
+              <td colspan="7">
+                <div class="empty-state">
+                  <i class="bi bi-inbox"></i>
+                  <p>No hay productos. <a href="/create" style="color:var(--brand);">Agrega el primero</a></p>
+                </div>
+              </td>
+            </tr>
+          <% } else { %>
+            <% productos.forEach(p => { %>
+              <tr>
+                <td style="color:var(--text-muted); font-size:0.8rem;">#<%= p.id %></td>
+                <td class="hide-xs">
+                  <% if (p.imagen) { %>
+                    <img src="/uploads/<%= p.imagen %>" alt="<%= p.nombre %>" class="product-thumb">
+                  <% } else { %>
+                    <div class="thumb-placeholder"><i class="bi bi-image"></i></div>
+                  <% } %>
+                </td>
+                <td>
+                  <div class="product-name"><%= p.nombre %></div>
+                </td>
+                <td class="hide-sm" style="color:var(--text-secondary); max-width:260px;">
+                  <div style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:260px;">
+                    <%= p.descripcion || '—' %>
+                  </div>
+                </td>
+                <td class="product-price">$<%= Number(p.precio).toFixed(2) %></td>
+                <td>
+                  <% if (p.stock === 0) { %>
+                    <span class="badge-stock badge-out"><i class="bi bi-x-circle-fill"></i> Agotado</span>
+                  <% } else if (p.stock <= 10) { %>
+                    <span class="badge-stock badge-low"><i class="bi bi-exclamation-circle-fill"></i> <%= p.stock %></span>
+                  <% } else { %>
+                    <span class="badge-stock badge-ok"><i class="bi bi-check-circle-fill"></i> <%= p.stock %></span>
+                  <% } %>
+                </td>
+                <td>
+                  <div class="action-cell">
+                    <a href="/edit/<%= p.id %>" class="action-btn edit" title="Editar">
+                      <i class="bi bi-pencil-fill" style="font-size:0.8rem;"></i>
+                    </a>
+                    <form action="/delete/<%= p.id %>" method="POST" style="margin:0;"
+                          onsubmit="return confirm('¿Eliminar «<%= p.nombre %>»?')">
+                      <button type="submit" class="action-btn del" title="Eliminar">
+                        <i class="bi bi-trash3-fill" style="font-size:0.8rem;"></i>
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <% }) %>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div><!-- /surface -->
+
+  <p class="text-center mt-4" style="font-size:0.78rem; color:var(--text-muted);">
+    ElectroInventario &copy; <%= new Date().getFullYear() %>
+  </p>
+
+</div><!-- /container -->
+
+<%- include('partials/footer') %>
