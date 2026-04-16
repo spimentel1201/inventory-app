@@ -1,0 +1,61 @@
+<%- include('partials/header', { title: 'Registro — ElectroInventario' }) %>
+
+<div class="auth-page">
+  <div class="auth-box anim-1">
+
+    <!-- Logo -->
+    <div class="text-center mb-4">
+      <div style="display:inline-flex; align-items:center; justify-content:center; width:56px; height:56px;
+                  background:linear-gradient(135deg,#22c55e,#16a34a);
+                  border-radius:var(--radius-md); margin-bottom:1rem;">
+        <i class="bi bi-person-plus-fill" style="font-size:1.5rem; color:#fff;"></i>
+      </div>
+      <h2 style="font-size:1.4rem; font-weight:700; color:var(--text-primary); margin:0;">
+        Crear cuenta
+      </h2>
+      <p style="font-size:0.875rem; color:var(--text-secondary); margin:0.4rem 0 0;">
+        Registra un nuevo usuario para el sistema
+      </p>
+    </div>
+
+    <!-- Alert -->
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="alert-error-custom mb-3">
+        <i class="bi bi-exclamation-circle-fill"></i> <%= error %>
+      </div>
+    <% } %>
+
+    <!-- Form -->
+    <form action="/register" method="POST" autocomplete="off">
+      <div class="mb-3">
+        <label for="username" class="form-label">Nombre de usuario</label>
+        <input type="text" class="form-control" id="username" name="username"
+               placeholder="Mínimo 3 caracteres" required autofocus minlength="3">
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Contraseña</label>
+        <input type="password" class="form-control" id="password" name="password"
+               placeholder="Mínimo 6 caracteres" required minlength="6">
+      </div>
+      <div class="mb-4">
+        <label for="confirmPassword" class="form-label">Confirmar contraseña</label>
+        <input type="password" class="form-control" id="confirmPassword" name="confirmPassword"
+               placeholder="Repite la contraseña" required minlength="6">
+      </div>
+      <button type="submit" class="btn-primary-custom w-100 justify-content-center"
+              style="background:linear-gradient(135deg,#22c55e,#16a34a);">
+        <i class="bi bi-person-check"></i> Crear Cuenta
+      </button>
+    </form>
+
+    <p style="text-align:center; font-size:0.85rem; color:var(--text-secondary); margin:1.25rem 0 0;">
+      ¿Ya tienes cuenta?
+      <a href="/login" style="color:var(--brand); font-weight:600; text-decoration:none;">
+        Inicia sesión
+      </a>
+    </p>
+
+  </div>
+</div>
+
+<%- include('partials/footer') %>

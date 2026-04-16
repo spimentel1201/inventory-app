@@ -1,0 +1,60 @@
+<%- include('partials/header', { title: 'Iniciar Sesión — ElectroInventario' }) %>
+
+<div class="auth-page">
+  <div class="auth-box anim-1">
+
+    <!-- Logo -->
+    <div class="text-center mb-4">
+      <div style="display:inline-flex; align-items:center; justify-content:center; width:56px; height:56px;
+                  background:linear-gradient(135deg,var(--brand),var(--brand-dark));
+                  border-radius:var(--radius-md); margin-bottom:1rem;">
+        <i class="bi bi-cpu-fill" style="font-size:1.5rem; color:#fff;"></i>
+      </div>
+      <h2 style="font-size:1.4rem; font-weight:700; color:var(--text-primary); margin:0;">
+        Bienvenido de regreso
+      </h2>
+      <p style="font-size:0.875rem; color:var(--text-secondary); margin:0.4rem 0 0;">
+        Ingresa tus credenciales para continuar
+      </p>
+    </div>
+
+    <!-- Alerts -->
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="alert-error-custom mb-3">
+        <i class="bi bi-exclamation-circle-fill"></i> <%= error %>
+      </div>
+    <% } %>
+    <% if (typeof success !== 'undefined' && success) { %>
+      <div class="alert-success-custom mb-3">
+        <i class="bi bi-check-circle-fill"></i> <%= success %>
+      </div>
+    <% } %>
+
+    <!-- Form -->
+    <form action="/login" method="POST">
+      <div class="mb-3">
+        <label for="username" class="form-label">Usuario</label>
+        <input type="text" class="form-control" id="username" name="username"
+               placeholder="Tu nombre de usuario" required autofocus>
+      </div>
+      <div class="mb-4">
+        <label for="password" class="form-label">Contraseña</label>
+        <input type="password" class="form-control" id="password" name="password"
+               placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn-primary-custom w-100 justify-content-center">
+        <i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión
+      </button>
+    </form>
+
+    <p style="text-align:center; font-size:0.85rem; color:var(--text-secondary); margin:1.25rem 0 0;">
+      ¿No tienes cuenta?
+      <a href="/register" style="color:var(--brand); font-weight:600; text-decoration:none;">
+        Regístrate
+      </a>
+    </p>
+
+  </div>
+</div>
+
+<%- include('partials/footer') %>
